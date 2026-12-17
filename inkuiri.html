@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Inkuiri - Repositori Hasil Belajar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background-color: #F1F5F9; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: linear-gradient(to left, #011b43, #2563eb);
+      padding: 15px 30px;
+      width: 100%;
+    }
+    .nav-container {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-logo {
+      color: #cbd5e1;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+    .nav-menu a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-menu a:hover { color: #93c5fd; }
+
+    header {
+      background: linear-gradient(to left, #011b43, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 38px 20px;
+    }
+    header .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+    header h1 { font-size: 28px; margin-bottom: 8px; }
+    header p { font-size: 15px; color: #dbeafe; }
+    .header-tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      font-size: 13px;
+      color: #eaf2ff;
+    }
+
+    main {
+      width: 65%;
+      max-width: 1000px;
+      margin: 35px auto;
+      flex: 1;
+    }
+
+    .upload-section {
+      background-color: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 35px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+    .upload-section h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #1d4ed8;
+    }
+
+    .form-group .field { margin-bottom: 18px; }
+    .form-group label {
+      display: inline-block;
+      font-weight: bold;
+      margin-bottom: 7px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: inherit;
+      background-color: #f8fafc;
+      outline: none;
+      transition: 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2563eb;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-group button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .form-group button:hover { background-color: #1d4ed8; transform: translateY(-2px); }
+
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .back-wrap { margin-top: 10px; }
+    .back-link {
+      display: inline-block;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    footer {
+      background-color: #1e293b;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .navbar { padding: 15px; }
+      .nav-container { flex-direction: column; gap: 15px; }
+      .nav-menu { flex-wrap: wrap; justify-content: center; gap: 15px; }
+      .nav-logo { font-size: 18px; }
+      .nav-menu a { font-size: 13px; }
+      header { padding: 28px 14px; }
+      header h1 { font-size: 21px; }
+      header p { font-size: 13px; }
+      main { width: 92%; margin: 20px auto; }
+      .upload-section { padding: 18px; }
+      .upload-section h2 { font-size: 19px; }
+      .form-group button { width: 100%; }
+      footer { font-size: 12px; padding: 18px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Repositori PPLG</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Portofolio</a></li>
+        <li><a href="inkuiri.html">Web Inkuiri</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <h1>Web Repositori Hasil Belajar Kelas 10</h1>
+      <p>Integrasi Materi Pengolahan Sampah</p>
+      <span class="header-tag">Web Inkuiri Kelompok</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="upload-section">
+      <h2>Upload Hasil Belajar</h2>
+      <div class="info-box">
+        Halaman ini adalah web inkuiri kelompok untuk mengumpulkan hasil belajar terkait pengelolaan sampah.
+      </div>
+
+      <form class="form-group" id="uploadForm" onsubmit="handleSubmit(event)">
+        <div class="field">
+          <label for="nama">Nama Murid</label>
+          <input type="text" id="nama" name="nama" placeholder="Masukkan Nama Lengkap" required>
+        </div>
+
+        <div class="field">
+          <label for="kelas">Kelas</label>
+          <input type="text" id="kelas" name="kelas" placeholder="Contoh: PPLG X-1" required>
+        </div>
+
+        <div class="field">
+          <label for="mapel">Mata Pelajaran</label>
+          <select id="mapel" name="mapel" required>
+            <option value="">Pilih Mata Pelajaran</option>
+            <option value="PIPAS">PIPAS</option>
+            <option value="PABP">PABP</option>
+            <option value="Sejarah">Sejarah</option>
+            <option value="PP">PP (Pendidikan Pancasila)</option>
+            <option value="KOKURIKULER">KOKURIKULER</option>
+            <option value="Lainnya">Mata Pelajaran Lainnya</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="judul">Judul Tugas</label>
+          <input type="text" id="judul" name="judul" placeholder="Judul Tugas Terkait Pengelolaan Sampah" required>
+        </div>
+
+        <div class="field">
+          <label for="pemahaman">Hasil Pemahaman</label>
+          <textarea id="pemahaman" name="pemahaman" placeholder="Tulis Hasil Pemahamanmu Di Sini..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="berkas">Upload Berkas</label>
+          <input type="file" id="berkas" name="berkas" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx">
+        </div>
+
+        <button type="submit">Simpan</button>
+      </form>
+
+      <div id="daftarHasil" style="margin-top:20px;"></div>
+
+      <div class="back-wrap">
+        <a class="back-link" href="index.html">&larr; Kembali ke Portofolio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Jurusan PPLG - Proyek Kolaborasi Hasil Belajar Pengelolaan Sampah</p>
+    <p style="margin-top:6px; font-size:12px; color:#94a3b8;">Fathe Muhammad Ziyad (NIS: 12611599)</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const kelas = document.getElementById('kelas').value;
+      const mapel = document.getElementById('mapel').value;
+      const judul = document.getElementById('judul').value;
+      const pemahaman = document.getElementById('pemahaman').value;
+      const daftar = document.getElementById('daftarHasil');
+      const card = document.createElement('div');
+      card.style.background = '#f8fafc';
+      card.style.border = '1px solid #dbeafe';
+      card.style.borderLeft = '5px solid #2563eb';
+      card.style.borderRadius = '10px';
+      card.style.padding = '18px';
+      card.style.marginBottom = '14px';
+      card.innerHTML =
+        '<span style="display:inline-block;background:#dbeafe;color:#1d4ed8;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold;">' + escapeHtml(mapel) + '</span>' +
+        '<h3 style="margin:10px 0 6px;color:#1e293b;font-size:18px;">' + escapeHtml(judul) + '</h3>' +
+        '<p style="font-size:14px;color:#64748b;margin-bottom:8px;"><strong>Nama:</strong> ' + escapeHtml(nama) + ' &nbsp;|&nbsp; <strong>Kelas:</strong> ' + escapeHtml(kelas) + '</p>' +
+        '<p style="font-size:14px;color:#334155;line-height:1.7;">' + escapeHtml(pemahaman) + '</p>' +
+        '<p style="margin-top:10px;font-size:12px;color:#16a34a;font-weight:700;">Tersimpan (tampilan lokal)</p>';
+      daftar.prepend(card);
+      e.target.reset();
+    }
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
